@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sant Gadge Baba University FAQ Chatbot — Demo</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --cyan: #22d3ee;
+    --navy-900: #070b1e;
+    --navy-800: #0a0e27;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    height: 100%; margin: 0; padding: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #e2e8f0;
+    background-color: #050817;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(34,211,238,0.14), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 85% 110%, rgba(168,85,247,0.12), transparent 60%),
+      linear-gradient(180deg, #0a0e27 0%, #050817 100%);
+    background-attachment: fixed;
+  }
+  main {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .chat {
+    width: 100%; max-width: 720px; height: calc(100vh - 2rem); max-height: 860px;
+    display: flex; flex-direction: column; border-radius: 24px; overflow: hidden;
+    background: rgba(255,255,255,0.06); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+  }
+  header.bar {
+    display: flex; align-items: center; gap: 12px; padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.05);
+  }
+  .logo {
+    position: relative; flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+  }
+  .logo svg { width: 24px; height: 24px; color: var(--cyan); }
+  .status-dot {
+    position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px;
+    border-radius: 50%; background: #34d399; border: 2px solid var(--navy-800);
+  }
+  .titles { flex: 1; min-width: 0; }
+  .titles h1 { margin: 0; font-size: 1.05rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .titles p  { margin: 2px 0 0; font-size: 0.8rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .online {
+    display: none; align-items: center; gap: 6px; font-size: 0.72rem; color: #34d399;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .online span.dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+  @media (min-width: 640px) { .online { display: inline-flex; } }
+  .messages {
+    flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px;
+    scrollbar-width: thin; scrollbar-color: rgba(34,211,238,0.35) transparent;
+  }
+  .messages::-webkit-scrollbar { width: 6px; }
+  .messages::-webkit-scrollbar-thumb { background: rgba(34,211,238,0.35); border-radius: 8px; }
+  .row { display: flex; gap: 10px; animation: slideUp .35s ease-out; }
+  .row.user { flex-direction: row-reverse; }
+  .avatar {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600;
+  }
+  .avatar.bot { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); color: #cbd5e1; }
+  .avatar.bot svg { width: 18px; height: 18px; color: var(--cyan); }
+  .avatar.user { background: linear-gradient(135deg, rgba(34,211,238,0.4), rgba(34,211,238,0.1)); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3); }
+  .bubble-wrap { max-width: 80%; display: flex; flex-direction: column; gap: 5px; }
+  .row.user .bubble-wrap { align-items: flex-end; }
+  .cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(34,211,238,0.85); font-weight: 500; padding-left: 4px; }
+  .bubble {
+    padding: 10px 14px; border-radius: 16px; font-size: 0.9rem; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-word;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+    border-top-left-radius: 4px;
+  }
+  .row.user .bubble {
+    background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(34,211,238,0.10));
+    border: 1px solid rgba(34,211,238,0.35); color: #fff; border-radius: 16px; border-top-right-radius: 4px; border-top-left-radius: 16px;
+  }
+  .bubble.fallback { border-color: rgba(251,191,36,0.25); color: #fff8e6; }
+  .meta { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: #64748b; padding-left: 4px; flex-wrap: wrap; }
+  .badge { padding: 2px 8px; border-radius: 999px; }
+  .badge.conf { background: rgba(34,211,238,0.10); color: rgba(34,211,238,0.95); border: 1px solid rgba(34,211,238,0.20); }
+  .badge.fall { background: rgba(251,191,36,0.10); color: #fcd34d; border: 1px solid rgba(251,191,36,0.20); }
+  .meta .match { font-style: italic; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .typing .bubble { display: flex; gap: 6px; align-items: center; padding: 14px 16px; }
+  .typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: bounceDot 1.4s infinite ease-in-out both; }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  .quick {
+    padding: 8px 16px 4px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  }
+  .quick::-webkit-scrollbar { display: none; }
+  .quick button {
+    flex-shrink: 0; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); color: #e2e8f0;
+    transition: all 0.2s;
+  }
+  .quick button:hover { color: var(--cyan); border-color: rgba(34,211,238,0.4); }
+  .input-bar {
+    padding: 12px 16px; border-top: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.05);
+  }
+  .input-row {
+    display: flex; align-items: flex-end; gap: 8px; border-radius: 16px; padding: 8px 12px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+  }
+  .input-row:focus-within { border-color: rgba(34,211,238,0.5); box-shadow: 0 0 0 1px rgba(34,211,238,0.25); }
+  textarea {
+    flex: 1; background: transparent; border: none; outline: none; resize: none;
+    color: #e2e8f0; font-size: 0.9rem; font-family: inherit; max-height: 112px; padding: 6px 0;
+  }
+  textarea::placeholder { color: #64748b; }
+  .send {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--cyan), #0891b2); color: var(--navy-900);
+    display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+  }
+  .send:disabled { opacity: 0.4; cursor: not-allowed; }
+  .send:not(:disabled):hover { filter: brightness(1.1); }
+  .send:not(:disabled):active { transform: scale(0.95); }
+  .send svg { width: 20px; height: 20px; }
+  .footer { margin-top: 6px; font-size: 0.68rem; color: #64748b; text-align: center; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bounceDot { 0%, 80%, 100% { transform: scale(0); opacity: 0.3; } 40% { transform: scale(1); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .fade-in { animation: fadeIn 0.3s ease-out; }
+</style>
+</head>
+<body>
+<main>
+  <div class="chat">
+    <header class="bar">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/><path d="M22 10v6"/></svg>
+        <span class="status-dot"></span>
+      </div>
+      <div class="titles">
+        <h1>Sant Gadge Baba University</h1>
+        <p>FAQ Helpdesk Assistant &middot; AI &amp; NLP powered</p>
+      </div>
+      <div class="online"><span class="dot"></span>Online</div>
+    </header>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="quick" id="quick"></div>
+
+    <div class="input-bar">
+      <div class="input-row">
+        <textarea id="input" rows="1" placeholder="Ask about admissions, fees, exams, hostel, placements..."></textarea>
+        <button class="send" id="send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </div>
+      <div class="footer">In-browser demo &middot; TF-IDF + Cosine Similarity (mirrors the Flask backend)</div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ===== FAQ dataset (same JSON the Flask backend uses) =====
+const FAQS = [{"id": 1, "category": "Admissions", "question": "How do I apply for admission to the university?", "answer": "You can apply online through the university admissions portal at admissions.university.edu. Create an account, fill in the application form, upload the required documents, and pay the non-refundable application fee of Rs. 500. The portal is open from April to June every year for the fall intake."}, {"id": 2, "category": "Admissions", "question": "What are the eligibility requirements for undergraduate admission?", "answer": "For undergraduate programs, you must have completed 10+2 (or equivalent) from a recognized board with a minimum aggregate of 60% marks. Specific programs may have higher requirements; for example, engineering programs require Physics, Chemistry, and Mathematics with a 70% aggregate."}, {"id": 3, "category": "Admissions", "question": "When does the admission process start and end?", "answer": "The admission cycle for the fall semester begins on April 1st and closes on June 30th. The merit list is published on July 15th, and classes commence in the first week of August. Spring intake applications, where available, run from October to November."}, {"id": 4, "category": "Admissions", "question": "What documents do I need to submit for admission?", "answer": "You need to submit: (1) 10th and 12th mark sheets, (2) transfer certificate from the previous institution, (3) migration certificate, (4) character certificate, (5) caste or category certificate if applicable, (6) passport-size photographs, (7) Aadhaar card or government-issued ID, and (8) the printed application form."}, {"id": 5, "category": "Admissions", "question": "Is there an entrance exam for admission?", "answer": "Admission to most undergraduate programs is based on 10+2 merit. However, professional programs like B.Tech, MBA, and MCA require entrance exam scores (JEE Main, university entrance test, CAT, or state CET). The entrance exam for university-funded PG programs is typically held in May."}, {"id": 6, "category": "Courses", "question": "What undergraduate and postgraduate courses does the university offer?", "answer": "The university offers over 60 programs across the faculties of Arts, Science, Commerce, Engineering, Management, Law, and Computer Applications. Popular UG courses include B.Tech, BBA, B.Com, and B.Sc; popular PG courses include M.Tech, MBA, MCA, M.Sc, and M.Com. The full catalog is available on the academics portal."}, {"id": 7, "category": "Courses", "question": "How do I choose my elective courses for the semester?", "answer": "Elective selection opens two weeks before the semester begins through the student portal under Course Registration. Each program has a list of open electives and program electives. You must choose electives that total the required credits (typically 20 to 24 per semester). Faculty advisors approve your selections."}, {"id": 8, "category": "Courses", "question": "What is the credit system and how many credits do I need to graduate?", "answer": "The university follows a Choice Based Credit System (CBCS). Each course carries a fixed number of credits based on lecture hours, roughly 1 credit per hour of theory per week. A typical 4-year UG degree requires 160 credits, a 2-year PG degree requires 80 credits, and you must maintain a minimum CGPA of 5.0 to graduate."}, {"id": 9, "category": "Courses", "question": "Can I change my course or branch after admission?", "answer": "A branch change is permitted only after the first year, and only if you rank within the top 10% of your current branch and seats are available in the target branch. You must apply within the first two weeks of the second year through the academic section. Course drops and adds are allowed only within the first two weeks of each semester."}, {"id": 10, "category": "Courses", "question": "Are online or distance learning courses available?", "answer": "Yes, the university offers select online and distance learning programs through its Centre for Distance and Online Education (CDOE). These include B.Com, BBA, M.Com, MBA, and several certificate courses. Online courses follow the same syllabus as regular programs but with flexible schedules. Exams are conducted at designated centres."}, {"id": 11, "category": "Fees", "question": "What is the tuition fee structure for various programs?", "answer": "The fee structure varies by program. Approximate annual tuition: B.Tech Rs. 1,20,000; BBA and B.Com Rs. 45,000; B.Sc Rs. 55,000; M.Tech Rs. 80,000; MBA Rs. 2,00,000; MCA Rs. 90,000. Additional one-time charges include an admission fee of Rs. 5,000, a refundable library deposit of Rs. 2,000, and an examination fee of Rs. 3,000 per semester."}, {"id": 12, "category": "Fees", "question": "How can I pay my semester fees?", "answer": "Fees are paid online through the student fee portal using net banking, UPI, credit or debit cards, or a demand draft drawn in favour of the university. The fee portal generates an e-receipt instantly. Offline cash payments are not accepted. Fees must be paid within 15 days of the semester start date to avoid late charges."}, {"id": 13, "category": "Fees", "question": "Are scholarships or fee concessions available for students?", "answer": "Yes. The university offers merit scholarships (the top 5% of each batch receive a 50% tuition waiver), need-based fee concessions up to 100%, and reserved-category scholarships as per government norms. Sports and cultural quota scholarships are also available. Applications open in July and require income certificates and previous academic records."}, {"id": 14, "category": "Fees", "question": "What is the fee refund policy if I cancel my admission?", "answer": "If you cancel before the semester begins, the university refunds 100% of tuition fees after deducting Rs. 1,000 as processing charges. If cancellation happens after classes begin but within one month, 50% is refunded. No refund is given after one month of the semester. The security deposit is fully refunded after deducting any pending dues."}, {"id": 15, "category": "Exams", "question": "When are the semester end examinations held?", "answer": "Semester-end examinations are held twice a year. The odd semester (July to November) exams are conducted in November and December, and the even semester (January to May) exams in May and June. A detailed exam timetable is published on the exam portal at least three weeks before the exams begin."}, {"id": 16, "category": "Exams", "question": "How do I download my exam hall ticket or admit card?", "answer": "Hall tickets are released two weeks before the exams on the student exam portal. Log in with your roll number and date of birth, download the PDF, and print it. You must carry the printed hall ticket along with a photo ID to every exam. Hall tickets will not be issued at the exam centre."}, {"id": 17, "category": "Exams", "question": "What is the grading system used by the university?", "answer": "The university uses a 10-point grading system on an absolute scale. Marks are converted to grade points: 90 to 100 = O (10), 80 to 89 = A+ (9), 70 to 79 = A (8), 60 to 69 = B+ (7), 50 to 59 = B (6), 40 to 49 = P (5), below 40 = F (0). Your SGPA and CGPA are calculated from these grade points weighted by course credits."}, {"id": 18, "category": "Exams", "question": "Can I apply for revaluation or rechecking of my answer script?", "answer": "Yes. You can apply for revaluation within 15 days of result publication by paying Rs. 500 per subject through the exam portal. Rechecking (only totalling verification) costs Rs. 200 per subject. The revaluation result is announced within 30 days. If your marks increase by more than 10% of the maximum, you receive a full refund of the revaluation fee."}, {"id": 19, "category": "Hostel", "question": "How do I apply for hostel accommodation?", "answer": "Hostel applications open in July for the new academic year. Submit the online application on the hostel portal along with your admission proof, Aadhaar, and medical fitness certificate. Allocation is based on merit, distance from hometown, and category reservations. Preference is given to first-year students and those from outside the city."}, {"id": 20, "category": "Hostel", "question": "What are the hostel fees and what do they include?", "answer": "Hostel fees are approximately Rs. 45,000 per year for double-sharing rooms and Rs. 70,000 for single rooms. This includes room rent, electricity (with a usage cap), water, and basic maintenance. Mess charges are separate, approximately Rs. 25,000 per year. A refundable security deposit of Rs. 10,000 is collected at admission."}, {"id": 21, "category": "Hostel", "question": "What are the hostel rules regarding timings and visitors?", "answer": "Hostel gates close at 9:30 PM and reopen at 6:00 AM. Late entry requires prior permission from the warden. Visitors of the same gender are allowed in the common room only between 10 AM and 6 PM, with an entry in the visitor register. Outing and weekend leave require a written application approved by the warden with parent consent."}, {"id": 22, "category": "Hostel", "question": "Is mess food included in the hostel fees, and how is the mess managed?", "answer": "No, mess charges are separate from hostel room fees. The mess is managed by a student mess committee that decides the menu and vendors. Mess fees are paid monthly (around Rs. 2,200 per month) and cover three meals plus evening tea. Special dietary requirements (vegan, Jain) can be requested through the mess committee."}, {"id": 23, "category": "Library", "question": "How many books can I borrow from the library and for how long?", "answer": "Undergraduate students can borrow 4 books for 15 days, postgraduate students 6 books for 30 days, and research scholars 10 books for a semester. Textbooks can be renewed once online before the due date. Reference books and rare collections are for in-library reading only and cannot be taken home."}, {"id": 24, "category": "Library", "question": "What are the library operating hours?", "answer": "The central library is open Monday to Saturday, 8:00 AM to 10:00 PM. During examinations, it extends to midnight. The library remains closed on gazetted public holidays. Digital resources and e-books are accessible 24x7 through the library portal using your student login credentials from anywhere."}, {"id": 25, "category": "Library", "question": "How do I access the university online library resources?", "answer": "Log in to the library portal at library.university.edu using your student ID. You get access to over 50,000 e-books and to IEEE, Springer, Elsevier, JSTOR, and DELNET databases. Off-campus access requires a VPN configured as per the IT helpdesk guide. Downloaded PDFs are licensed for personal academic use only."}, {"id": 26, "category": "Library", "question": "What is the fine for late return of library books?", "answer": "The late return fine is Rs. 5 per day per book for general books. For reserved and short-loan books, it is Rs. 10 per day. If a book is lost, you must replace it with a new copy or pay the current book price plus a Rs. 200 processing fee. Unpaid fines block further borrowing and result generation."}, {"id": 27, "category": "Placements", "question": "Does the university have a placement cell and how do I register?", "answer": "Yes, the Central Training and Placement Cell (CTPC) handles all campus placements. Register online at the start of your final year through the placement portal using your student ID. You must upload your resume, mark sheets, and ID. Registration is mandatory to participate in any campus recruitment drive."}, {"id": 28, "category": "Placements", "question": "Which companies visit the campus for placements?", "answer": "Over 150 companies visit annually, including major recruiters like TCS, Infosys, Wipro, Cognizant, Accenture, Deloitte, Amazon, Microsoft, Flipkart, and several startups and core companies. The average package is Rs. 6.5 LPA for engineering and Rs. 8 LPA for management, with the highest package reaching Rs. 42 LPA in recent years."}, {"id": 29, "category": "Placements", "question": "What placement training does the university provide?", "answer": "The CTPC offers year-round training covering aptitude, logical reasoning, verbal ability, group discussion, and technical interview preparation. Mock interviews, resume workshops, and coding practice sessions are conducted every week. Pre-placement training is mandatory for all registered final-year students and is free of cost."}, {"id": 30, "category": "Placements", "question": "What is the placement eligibility criteria?", "answer": "To be eligible for placements, you must have no active backlogs, a minimum CGPA of 6.5 (some companies require 7.0 or above), and attendance of 75% or above. You must also complete all mandated training sessions. Companies may impose additional criteria such as a specific branch, no education gap, or particular skill certifications."}];
+const QUICK_REPLIES = ["How do I apply for admission to the university?", "What undergraduate and postgraduate courses does the university offer?", "What is the tuition fee structure for various programs?", "When are the semester end examinations held?", "How do I apply for hostel accommodation?", "How many books can I borrow from the library and for how long?", "Does the university have a placement cell and how do I register?"];
+const CATEGORIES = ["Admissions", "Courses", "Fees", "Exams", "Hostel", "Library", "Placements"];
+
+// ===== Task 2 step 2: text preprocessing (NLTK-equivalent in JS) =====
+const STOPWORDS = new Set(("a an the and or but if while with to of in on at for from by as is are was were be been being this that these those it its i you he she they we me my your his her our their what how when where why who which do does did can could would should will shall may might must about into over under more most has have had not no").split(" "));
+
+const SYNONYMS = {
+  "examination": "exam", "examinations": "exam", "exams": "exam",
+  "tuitions": "tuition", "scholarships": "scholarship",
+  "accommodation": "hostel", "accommodations": "hostel"
+};
+
+// Light noun lemmatizer (mirrors NLTK WordNetLemmatizer noun mode).
+function lemmatize(w) {
+  if (w.length <= 3) return w;
+  if (w.endsWith("ies") && w.length > 4) return w.slice(0, -3) + "y"; // companies -> company
+  if (w.endsWith("ses") && w.length > 4) return w.slice(0, -1);       // courses -> course
+  if (w.endsWith("s") && !w.endsWith("ss") && w.length > 3) return w.slice(0, -1); // books -> book
+  return w;
+}
+
+function preprocess(text) {
+  const tokens = (text.toLowerCase().match(/[a-z0-9]+/g) || [])
+    .filter(t => t.length > 1 && !STOPWORDS.has(t))
+    .map(lemmatize)
+    .map(t => SYNONYMS[t] || t);
+  const bigrams = [];
+  for (let i = 0; i < tokens.length - 1; i++) bigrams.push(tokens[i] + "_" + tokens[i + 1]);
+  return tokens.concat(bigrams);
+}
+
+// ===== Task 2 step 3: TF-IDF + cosine similarity =====
+const docs = FAQS.map(f => preprocess(f.question));
+const N = docs.length;
+const df = {};
+docs.forEach(d => {
+  const seen = new Set(d);
+  seen.forEach(t => { df[t] = (df[t] || 0) + 1; });
+});
+const idf = {};
+Object.keys(df).forEach(t => { idf[t] = Math.log((N + 1) / (df[t] + 1)) + 1; });
+
+function vectorize(tokens) {
+  const tf = {};
+  tokens.forEach(t => { tf[t] = (tf[t] || 0) + 1; });
+  const vec = {};
+  Object.keys(tf).forEach(t => {
+    if (idf[t] !== undefined) vec[t] = (1 + Math.log(tf[t])) * idf[t]; // sublinear tf
+  });
+  return vec;
+}
+function norm(v) { return Math.sqrt(Object.values(v).reduce((s, x) => s + x * x, 0)); }
+function cosine(a, b) {
+  let dot = 0;
+  for (const t in a) if (b[t] !== undefined) dot += a[t] * b[t];
+  const an = norm(a), bn = norm(b);
+  return (an === 0 || bn === 0) ? 0 : dot / (an * bn);
+}
+
+const docVecs = docs.map(vectorize);
+const THRESHOLD = 0.20;
+
+function match(query, topK = 3) {
+  const qv = vectorize(preprocess(query));
+  const scores = docVecs.map((v, i) => ({ i, score: cosine(v, qv) }));
+  scores.sort((a, b) => b.score - a.score);
+  const top = scores.slice(0, topK).map(s => ({
+    id: FAQS[s.i].id, category: FAQS[s.i].category,
+    question: FAQS[s.i].question, answer: FAQS[s.i].answer,
+    confidence: Math.round(s.score * 10000) / 10000
+  }));
+  const best = top[0];
+  if (!best || best.confidence < THRESHOLD) {
+    return {
+      matched: false, answer: "I'm sorry, I couldn't find a confident answer to that. Could you rephrase your question, or try one of the suggested topics below. You can also contact the helpdesk directly at helpdesk@santgadgebabauniversity.edu or +91-XXXX-XXX-XXX.",
+      confidence: best ? best.confidence : 0, suggestions: QUICK_REPLIES, top
+    };
+  }
+  return {
+    matched: true, answer: best.answer, question: best.question,
+    category: best.category, confidence: best.confidence,
+    suggestions: top.filter(r => r.id !== best.id).slice(0, 4).map(r => r.question), top
+  };
+}
+
+// ===== UI =====
+const messagesEl = document.getElementById("messages");
+const quickEl = document.getElementById("quick");
+const inputEl = document.getElementById("input");
+const sendBtn = document.getElementById("send");
+
+const CAP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg>';
+let typing = false;
+
+function scrollBottom() {
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function addMessage(m) {
+  const row = document.createElement("div");
+  row.className = "row" + (m.role === "user" ? " user" : "") + " fade-in";
+  const avatarClass = m.role === "user" ? "user" : "bot";
+  const avatarContent = m.role === "user" ? "You" : CAP_SVG;
+  const fallback = m.isFallback;
+  const cat = (m.category && !fallback) ? `<div class="cat">${escapeHtml(m.category)}</div>` : "";
+  const meta = m.role === "bot" && !m.isGreeting ? (() => {
+    if (fallback) return `<div class="meta"><span class="badge fall">Low confidence &middot; fallback</span></div>`;
+    const pct = Math.round((m.confidence || 0) * 100);
+    const mq = m.question ? `<span class="match">matched: &ldquo;${escapeHtml(m.question)}&rdquo;</span>` : "";
+    return `<div class="meta"><span class="badge conf">Match confidence ${pct}%</span>${mq}</div>`;
+  })() : "";
+  row.innerHTML = `
+    <div class="avatar ${avatarClass}">${avatarContent}</div>
+    <div class="bubble-wrap">
+      ${cat}
+      <div class="bubble${fallback ? " fallback" : ""}">${escapeHtml(m.text)}</div>
+      ${meta}
+    </div>`;
+  messagesEl.appendChild(row);
+  scrollBottom();
+}
+
+function showTyping() {
+  const row = document.createElement("div");
+  row.className = "row fade-in typing";
+  row.id = "typing-row";
+  row.innerHTML = `
+    <div class="avatar bot">${CAP_SVG}</div>
+    <div class="bubble-wrap"><div class="bubble"><span></span><span></span><span></span></div></div>`;
+  messagesEl.appendChild(row);
+  scrollBottom();
+}
+function hideTyping() {
+  const t = document.getElementById("typing-row");
+  if (t) t.remove();
+}
+
+function renderQuick(items) {
+  quickEl.innerHTML = "";
+  if (!items || !items.length) return;
+  items.slice(0, 6).forEach(q => {
+    const b = document.createElement("button");
+    b.textContent = q;
+    b.title = q;
+    b.onclick = () => handleSend(q);
+    quickEl.appendChild(b);
+  });
+}
+
+async function handleSend(forced) {
+  const text = (forced !== undefined ? forced : inputEl.value).trim();
+  if (!text || typing) return;
+  addMessage({ role: "user", text });
+  inputEl.value = "";
+  typing = true;
+  renderQuick([]);
+  showTyping();
+  await new Promise(r => setTimeout(r, 600));
+  hideTyping();
+  const res = match(text);
+  addMessage({
+    role: "bot", text: res.answer, question: res.question, category: res.category,
+    confidence: res.confidence, isFallback: !res.matched
+  });
+  renderQuick(res.suggestions && res.suggestions.length ? res.suggestions : QUICK_REPLIES);
+  typing = false;
+}
+
+function init() {
+  addMessage({
+    role: "bot",
+    text: "Hi! I'm the Sant Gadge Baba University helpdesk assistant. Ask me anything about admissions, courses, fees, exams, hostel, library, or placements — or tap a topic below to get started.",
+    isGreeting: true
+  });
+  renderQuick(QUICK_REPLIES);
+}
+sendBtn.onclick = () => handleSend();
+inputEl.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
+});
+inputEl.addEventListener("input", () => {
+  sendBtn.disabled = !inputEl.value.trim();
+});
+init();
+</script>
+</body>
+</html>

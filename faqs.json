@@ -1,0 +1,201 @@
+{
+  "university": "Sant Gadge Baba University",
+  "version": "1.0.0",
+  "faq_count": 30,
+  "categories": [
+    "Admissions",
+    "Courses",
+    "Fees",
+    "Exams",
+    "Hostel",
+    "Library",
+    "Placements"
+  ],
+  "helpdesk_contact": {
+    "email": "helpdesk@santgadgebabauniversity.edu",
+    "phone": "+91-XXXX-XXX-XXX",
+    "hours": "Mon-Sat, 9:00 AM - 6:00 PM"
+  },
+  "faqs": [
+    {
+      "id": 1,
+      "category": "Admissions",
+      "question": "How do I apply for admission to the university?",
+      "answer": "You can apply online through the university admissions portal at admissions.university.edu. Create an account, fill in the application form, upload the required documents, and pay the non-refundable application fee of Rs. 500. The portal is open from April to June every year for the fall intake."
+    },
+    {
+      "id": 2,
+      "category": "Admissions",
+      "question": "What are the eligibility requirements for undergraduate admission?",
+      "answer": "For undergraduate programs, you must have completed 10+2 (or equivalent) from a recognized board with a minimum aggregate of 60% marks. Specific programs may have higher requirements; for example, engineering programs require Physics, Chemistry, and Mathematics with a 70% aggregate."
+    },
+    {
+      "id": 3,
+      "category": "Admissions",
+      "question": "When does the admission process start and end?",
+      "answer": "The admission cycle for the fall semester begins on April 1st and closes on June 30th. The merit list is published on July 15th, and classes commence in the first week of August. Spring intake applications, where available, run from October to November."
+    },
+    {
+      "id": 4,
+      "category": "Admissions",
+      "question": "What documents do I need to submit for admission?",
+      "answer": "You need to submit: (1) 10th and 12th mark sheets, (2) transfer certificate from the previous institution, (3) migration certificate, (4) character certificate, (5) caste or category certificate if applicable, (6) passport-size photographs, (7) Aadhaar card or government-issued ID, and (8) the printed application form."
+    },
+    {
+      "id": 5,
+      "category": "Admissions",
+      "question": "Is there an entrance exam for admission?",
+      "answer": "Admission to most undergraduate programs is based on 10+2 merit. However, professional programs like B.Tech, MBA, and MCA require entrance exam scores (JEE Main, university entrance test, CAT, or state CET). The entrance exam for university-funded PG programs is typically held in May."
+    },
+    {
+      "id": 6,
+      "category": "Courses",
+      "question": "What undergraduate and postgraduate courses does the university offer?",
+      "answer": "The university offers over 60 programs across the faculties of Arts, Science, Commerce, Engineering, Management, Law, and Computer Applications. Popular UG courses include B.Tech, BBA, B.Com, and B.Sc; popular PG courses include M.Tech, MBA, MCA, M.Sc, and M.Com. The full catalog is available on the academics portal."
+    },
+    {
+      "id": 7,
+      "category": "Courses",
+      "question": "How do I choose my elective courses for the semester?",
+      "answer": "Elective selection opens two weeks before the semester begins through the student portal under Course Registration. Each program has a list of open electives and program electives. You must choose electives that total the required credits (typically 20 to 24 per semester). Faculty advisors approve your selections."
+    },
+    {
+      "id": 8,
+      "category": "Courses",
+      "question": "What is the credit system and how many credits do I need to graduate?",
+      "answer": "The university follows a Choice Based Credit System (CBCS). Each course carries a fixed number of credits based on lecture hours, roughly 1 credit per hour of theory per week. A typical 4-year UG degree requires 160 credits, a 2-year PG degree requires 80 credits, and you must maintain a minimum CGPA of 5.0 to graduate."
+    },
+    {
+      "id": 9,
+      "category": "Courses",
+      "question": "Can I change my course or branch after admission?",
+      "answer": "A branch change is permitted only after the first year, and only if you rank within the top 10% of your current branch and seats are available in the target branch. You must apply within the first two weeks of the second year through the academic section. Course drops and adds are allowed only within the first two weeks of each semester."
+    },
+    {
+      "id": 10,
+      "category": "Courses",
+      "question": "Are online or distance learning courses available?",
+      "answer": "Yes, the university offers select online and distance learning programs through its Centre for Distance and Online Education (CDOE). These include B.Com, BBA, M.Com, MBA, and several certificate courses. Online courses follow the same syllabus as regular programs but with flexible schedules. Exams are conducted at designated centres."
+    },
+    {
+      "id": 11,
+      "category": "Fees",
+      "question": "What is the tuition fee structure for various programs?",
+      "answer": "The fee structure varies by program. Approximate annual tuition: B.Tech Rs. 1,20,000; BBA and B.Com Rs. 45,000; B.Sc Rs. 55,000; M.Tech Rs. 80,000; MBA Rs. 2,00,000; MCA Rs. 90,000. Additional one-time charges include an admission fee of Rs. 5,000, a refundable library deposit of Rs. 2,000, and an examination fee of Rs. 3,000 per semester."
+    },
+    {
+      "id": 12,
+      "category": "Fees",
+      "question": "How can I pay my semester fees?",
+      "answer": "Fees are paid online through the student fee portal using net banking, UPI, credit or debit cards, or a demand draft drawn in favour of the university. The fee portal generates an e-receipt instantly. Offline cash payments are not accepted. Fees must be paid within 15 days of the semester start date to avoid late charges."
+    },
+    {
+      "id": 13,
+      "category": "Fees",
+      "question": "Are scholarships or fee concessions available for students?",
+      "answer": "Yes. The university offers merit scholarships (the top 5% of each batch receive a 50% tuition waiver), need-based fee concessions up to 100%, and reserved-category scholarships as per government norms. Sports and cultural quota scholarships are also available. Applications open in July and require income certificates and previous academic records."
+    },
+    {
+      "id": 14,
+      "category": "Fees",
+      "question": "What is the fee refund policy if I cancel my admission?",
+      "answer": "If you cancel before the semester begins, the university refunds 100% of tuition fees after deducting Rs. 1,000 as processing charges. If cancellation happens after classes begin but within one month, 50% is refunded. No refund is given after one month of the semester. The security deposit is fully refunded after deducting any pending dues."
+    },
+    {
+      "id": 15,
+      "category": "Exams",
+      "question": "When are the semester end examinations held?",
+      "answer": "Semester-end examinations are held twice a year. The odd semester (July to November) exams are conducted in November and December, and the even semester (January to May) exams in May and June. A detailed exam timetable is published on the exam portal at least three weeks before the exams begin."
+    },
+    {
+      "id": 16,
+      "category": "Exams",
+      "question": "How do I download my exam hall ticket or admit card?",
+      "answer": "Hall tickets are released two weeks before the exams on the student exam portal. Log in with your roll number and date of birth, download the PDF, and print it. You must carry the printed hall ticket along with a photo ID to every exam. Hall tickets will not be issued at the exam centre."
+    },
+    {
+      "id": 17,
+      "category": "Exams",
+      "question": "What is the grading system used by the university?",
+      "answer": "The university uses a 10-point grading system on an absolute scale. Marks are converted to grade points: 90 to 100 = O (10), 80 to 89 = A+ (9), 70 to 79 = A (8), 60 to 69 = B+ (7), 50 to 59 = B (6), 40 to 49 = P (5), below 40 = F (0). Your SGPA and CGPA are calculated from these grade points weighted by course credits."
+    },
+    {
+      "id": 18,
+      "category": "Exams",
+      "question": "Can I apply for revaluation or rechecking of my answer script?",
+      "answer": "Yes. You can apply for revaluation within 15 days of result publication by paying Rs. 500 per subject through the exam portal. Rechecking (only totalling verification) costs Rs. 200 per subject. The revaluation result is announced within 30 days. If your marks increase by more than 10% of the maximum, you receive a full refund of the revaluation fee."
+    },
+    {
+      "id": 19,
+      "category": "Hostel",
+      "question": "How do I apply for hostel accommodation?",
+      "answer": "Hostel applications open in July for the new academic year. Submit the online application on the hostel portal along with your admission proof, Aadhaar, and medical fitness certificate. Allocation is based on merit, distance from hometown, and category reservations. Preference is given to first-year students and those from outside the city."
+    },
+    {
+      "id": 20,
+      "category": "Hostel",
+      "question": "What are the hostel fees and what do they include?",
+      "answer": "Hostel fees are approximately Rs. 45,000 per year for double-sharing rooms and Rs. 70,000 for single rooms. This includes room rent, electricity (with a usage cap), water, and basic maintenance. Mess charges are separate, approximately Rs. 25,000 per year. A refundable security deposit of Rs. 10,000 is collected at admission."
+    },
+    {
+      "id": 21,
+      "category": "Hostel",
+      "question": "What are the hostel rules regarding timings and visitors?",
+      "answer": "Hostel gates close at 9:30 PM and reopen at 6:00 AM. Late entry requires prior permission from the warden. Visitors of the same gender are allowed in the common room only between 10 AM and 6 PM, with an entry in the visitor register. Outing and weekend leave require a written application approved by the warden with parent consent."
+    },
+    {
+      "id": 22,
+      "category": "Hostel",
+      "question": "Is mess food included in the hostel fees, and how is the mess managed?",
+      "answer": "No, mess charges are separate from hostel room fees. The mess is managed by a student mess committee that decides the menu and vendors. Mess fees are paid monthly (around Rs. 2,200 per month) and cover three meals plus evening tea. Special dietary requirements (vegan, Jain) can be requested through the mess committee."
+    },
+    {
+      "id": 23,
+      "category": "Library",
+      "question": "How many books can I borrow from the library and for how long?",
+      "answer": "Undergraduate students can borrow 4 books for 15 days, postgraduate students 6 books for 30 days, and research scholars 10 books for a semester. Textbooks can be renewed once online before the due date. Reference books and rare collections are for in-library reading only and cannot be taken home."
+    },
+    {
+      "id": 24,
+      "category": "Library",
+      "question": "What are the library operating hours?",
+      "answer": "The central library is open Monday to Saturday, 8:00 AM to 10:00 PM. During examinations, it extends to midnight. The library remains closed on gazetted public holidays. Digital resources and e-books are accessible 24x7 through the library portal using your student login credentials from anywhere."
+    },
+    {
+      "id": 25,
+      "category": "Library",
+      "question": "How do I access the university online library resources?",
+      "answer": "Log in to the library portal at library.university.edu using your student ID. You get access to over 50,000 e-books and to IEEE, Springer, Elsevier, JSTOR, and DELNET databases. Off-campus access requires a VPN configured as per the IT helpdesk guide. Downloaded PDFs are licensed for personal academic use only."
+    },
+    {
+      "id": 26,
+      "category": "Library",
+      "question": "What is the fine for late return of library books?",
+      "answer": "The late return fine is Rs. 5 per day per book for general books. For reserved and short-loan books, it is Rs. 10 per day. If a book is lost, you must replace it with a new copy or pay the current book price plus a Rs. 200 processing fee. Unpaid fines block further borrowing and result generation."
+    },
+    {
+      "id": 27,
+      "category": "Placements",
+      "question": "Does the university have a placement cell and how do I register?",
+      "answer": "Yes, the Central Training and Placement Cell (CTPC) handles all campus placements. Register online at the start of your final year through the placement portal using your student ID. You must upload your resume, mark sheets, and ID. Registration is mandatory to participate in any campus recruitment drive."
+    },
+    {
+      "id": 28,
+      "category": "Placements",
+      "question": "Which companies visit the campus for placements?",
+      "answer": "Over 150 companies visit annually, including major recruiters like TCS, Infosys, Wipro, Cognizant, Accenture, Deloitte, Amazon, Microsoft, Flipkart, and several startups and core companies. The average package is Rs. 6.5 LPA for engineering and Rs. 8 LPA for management, with the highest package reaching Rs. 42 LPA in recent years."
+    },
+    {
+      "id": 29,
+      "category": "Placements",
+      "question": "What placement training does the university provide?",
+      "answer": "The CTPC offers year-round training covering aptitude, logical reasoning, verbal ability, group discussion, and technical interview preparation. Mock interviews, resume workshops, and coding practice sessions are conducted every week. Pre-placement training is mandatory for all registered final-year students and is free of cost."
+    },
+    {
+      "id": 30,
+      "category": "Placements",
+      "question": "What is the placement eligibility criteria?",
+      "answer": "To be eligible for placements, you must have no active backlogs, a minimum CGPA of 6.5 (some companies require 7.0 or above), and attendance of 75% or above. You must also complete all mandated training sessions. Companies may impose additional criteria such as a specific branch, no education gap, or particular skill certifications."
+    }
+  ]
+}
